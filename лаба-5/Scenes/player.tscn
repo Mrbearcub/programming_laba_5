@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://4qpl7tbo3j6b"]
+
+[ext_resource type="Script" uid="uid://d1c8mviqh4mjv" path="res://Scripts/Entities/Player.cs" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://c71xcwqky1rf5" path="res://Scripts/Components/HealthComponent.cs" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://c005cfr4ikmii" path="res://Scripts/Components/AttackComponent.cs" id="3_6t5aa"]
+
+[sub_resource type="Gradient" id="Gradient_f60y1"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hf7dp"]
+gradient = SubResource("Gradient_f60y1")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fqxyq"]
+size = Vector2(59, 59)
+
+[node name="Player" type="CharacterBody2D" unique_id=431408724 node_paths=PackedStringArray("Health", "Combat", "HealthBar") groups=["player"]]
+script = ExtResource("1_v0iea")
+Health = NodePath("HealthComponent")
+Combat = NodePath("AttackComponent")
+HealthBar = NodePath("HealthBar")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=287864551]
+texture = SubResource("GradientTexture2D_hf7dp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2089319111]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_fqxyq")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1177165944]
+script = ExtResource("2_cvnsp")
+metadata/_custom_type_script = "uid://c71xcwqky1rf5"
+
+[node name="AttackComponent" type="Node" parent="." unique_id=2065500606]
+script = ExtResource("3_6t5aa")
+Damage = 20.0
+Cooldown = 0.5
+metadata/_custom_type_script = "uid://c005cfr4ikmii"
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1395476049]
+modulate = Color(0, 1, 0, 1)
+offset_left = -32.0
+offset_top = 35.0
+offset_right = 33.0
+offset_bottom = 48.0
+value = 100.0
+show_percentage = false

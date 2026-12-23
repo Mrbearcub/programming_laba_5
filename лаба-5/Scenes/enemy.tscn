@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://cee51iwsfl7yl"]
+
+[ext_resource type="Script" uid="uid://bly4shjmmyp2y" path="res://Scripts/Entities/Enemy.cs" id="1_ghaa6"]
+[ext_resource type="Script" uid="uid://c6bwqocqjgcrn" path="res://Scripts/StateMachine/StateMachine.cs" id="1_hghv2"]
+[ext_resource type="Script" uid="uid://c005cfr4ikmii" path="res://Scripts/Components/AttackComponent.cs" id="2_0830c"]
+[ext_resource type="Script" uid="uid://due4cu4socf52" path="res://Scripts/StateMachine/States/PatrolState.cs" id="3_1dp5w"]
+[ext_resource type="Script" uid="uid://c71xcwqky1rf5" path="res://Scripts/Components/HealthComponent.cs" id="3_ghaa6"]
+[ext_resource type="Script" uid="uid://bch8s6p51anvn" path="res://Scripts/Components/MoveComponent.cs" id="4_1dp5w"]
+[ext_resource type="Script" uid="uid://ckp1tb4ydhtou" path="res://Scripts/StateMachine/States/ChaseState.cs" id="4_auwsv"]
+[ext_resource type="Script" uid="uid://ctawkkjiyx84r" path="res://Scripts/Components/DetectionComponent.cs" id="5_auwsv"]
+[ext_resource type="Script" uid="uid://byw406uun8tu1" path="res://Scripts/StateMachine/States/AttackState.cs" id="5_haro7"]
+[ext_resource type="Script" uid="uid://nvlxm1cpa154" path="res://Scripts/StateMachine/States/RetreatState.cs" id="6_56vhr"]
+[ext_resource type="Script" uid="uid://bgr6vkfsudhjt" path="res://Scripts/StateMachine/States/RecoveryState.cs" id="7_ta2yt"]
+
+[sub_resource type="Gradient" id="Gradient_ne65n"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hf7dp"]
+gradient = SubResource("Gradient_ne65n")
+width = 48
+height = 48
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hf7dp"]
+size = Vector2(48, 49)
+
+[sub_resource type="LabelSettings" id="LabelSettings_k5f4k"]
+font_color = Color(0, 0, 0, 1)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=970653373 node_paths=PackedStringArray("Health", "Movement", "Detection", "Combat", "Sprite", "StateLabel", "HealthBar")]
+script = ExtResource("1_ghaa6")
+Health = NodePath("Components/HealthComponent")
+Movement = NodePath("Components/MoveComponent")
+Detection = NodePath("Components/DetectionComponent")
+Combat = NodePath("Components/AttackComponent")
+Sprite = NodePath("Sprite2D")
+StateLabel = NodePath("StateLabel")
+HealthBar = NodePath("HealthBar")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=823945343]
+texture = SubResource("GradientTexture2D_hf7dp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=271163318]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_hf7dp")
+
+[node name="StateLabel" type="Label" parent="." unique_id=2121054817]
+offset_left = -19.0
+offset_top = 25.0
+offset_right = 21.0
+offset_bottom = 48.0
+text = "test"
+label_settings = SubResource("LabelSettings_k5f4k")
+horizontal_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1142602693]
+modulate = Color(0.9999998, 0.47573978, 0.041228093, 1)
+self_modulate = Color(0.9999997, 0.5059772, 0.00085826754, 1)
+offset_left = -25.0
+offset_top = -34.0
+offset_right = 26.0
+offset_bottom = -27.0
+value = 100.0
+show_percentage = false
+
+[node name="StateMachine2" type="Node" parent="." unique_id=938234863]
+script = ExtResource("1_hghv2")
+metadata/_custom_type_script = "uid://c6bwqocqjgcrn"
+
+[node name="Patrol" type="Node" parent="StateMachine2" unique_id=575346973 node_paths=PackedStringArray("PatrolPoints")]
+script = ExtResource("3_1dp5w")
+PatrolPoints = []
+
+[node name="Chase" type="Node" parent="StateMachine2" unique_id=1166008326]
+script = ExtResource("4_auwsv")
+
+[node name="Attack" type="Node" parent="StateMachine2" unique_id=1570319300]
+script = ExtResource("5_haro7")
+
+[node name="Retreat" type="Node" parent="StateMachine2" unique_id=658104336]
+script = ExtResource("6_56vhr")
+
+[node name="Recovery" type="Node" parent="StateMachine2" unique_id=678079557]
+script = ExtResource("7_ta2yt")
+
+[node name="Components" type="Node" parent="." unique_id=1925029522]
+
+[node name="AttackComponent" type="Node" parent="Components" unique_id=138880627]
+script = ExtResource("2_0830c")
+metadata/_custom_type_script = "uid://c005cfr4ikmii"
+
+[node name="HealthComponent" type="Node" parent="Components" unique_id=1176270379]
+script = ExtResource("3_ghaa6")
+metadata/_custom_type_script = "uid://c71xcwqky1rf5"
+
+[node name="MoveComponent" type="Node" parent="Components" unique_id=1595644388 node_paths=PackedStringArray("Body")]
+script = ExtResource("4_1dp5w")
+Body = NodePath("../..")
+metadata/_custom_type_script = "uid://bch8s6p51anvn"
+
+[node name="DetectionComponent" type="Node" parent="Components" unique_id=1222269720 node_paths=PackedStringArray("Body")]
+script = ExtResource("5_auwsv")
+Body = NodePath("../..")
+metadata/_custom_type_script = "uid://ctawkkjiyx84r"

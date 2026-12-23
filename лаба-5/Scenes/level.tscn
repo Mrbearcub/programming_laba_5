@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://dhxqu6di5tcpj"]
+
+[ext_resource type="PackedScene" uid="uid://4qpl7tbo3j6b" path="res://Scenes/player.tscn" id="1_tumq0"]
+[ext_resource type="PackedScene" uid="uid://cee51iwsfl7yl" path="res://Scenes/enemy.tscn" id="2_k5f4k"]
+
+[sub_resource type="Gradient" id="Gradient_51e2h"]
+colors = PackedColorArray(0.85026115, 1, 0.8346798, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hf7dp"]
+gradient = SubResource("Gradient_51e2h")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hf7dp"]
+size = Vector2(33, 699)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fqxyq"]
+size = Vector2(1183, 30)
+
+[node name="Level" type="Node2D" unique_id=446550138]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1643052453]
+position = Vector2(567, 318.5)
+scale = Vector2(18.71875, 10.953125)
+texture = SubResource("GradientTexture2D_hf7dp")
+
+[node name="Player" parent="." unique_id=431408724 instance=ExtResource("1_tumq0")]
+position = Vector2(521, 319)
+Speed = 500.0
+AttackRadius = 150.0
+
+[node name="Enemy" parent="." unique_id=970653373 groups=["enemy"] instance=ExtResource("2_k5f4k")]
+position = Vector2(933, 334)
+
+[node name="StateMachine2" parent="Enemy" index="4" unique_id=938234863 node_paths=PackedStringArray("InitialState")]
+InitialState = NodePath("Patrol")
+
+[node name="Patrol" parent="Enemy/StateMachine2" index="0" unique_id=575346973 node_paths=PackedStringArray("PatrolPoints", "Chase", "Retreat")]
+PatrolPoints = [NodePath("../../../PatrolPoints/Point1"), NodePath("../../../PatrolPoints/Point2"), NodePath("../../../PatrolPoints/Point3"), NodePath("../../../PatrolPoints/Point4")]
+Chase = NodePath("../Chase")
+Retreat = NodePath("../Retreat")
+
+[node name="Chase" parent="Enemy/StateMachine2" index="1" unique_id=1166008326 node_paths=PackedStringArray("Patrol", "Attack", "Retreat")]
+Patrol = NodePath("../Patrol")
+Attack = NodePath("../Attack")
+Retreat = NodePath("../Retreat")
+
+[node name="Attack" parent="Enemy/StateMachine2" index="2" unique_id=1570319300 node_paths=PackedStringArray("Chase", "Retreat")]
+Chase = NodePath("../Chase")
+Retreat = NodePath("../Retreat")
+
+[node name="Retreat" parent="Enemy/StateMachine2" index="3" unique_id=658104336 node_paths=PackedStringArray("Recovery")]
+Recovery = NodePath("../Recovery")
+
+[node name="Recovery" parent="Enemy/StateMachine2" index="4" unique_id=678079557 node_paths=PackedStringArray("Patrol", "Chase", "Attack")]
+Patrol = NodePath("../Patrol")
+Chase = NodePath("../Chase")
+Attack = NodePath("../Attack")
+
+[node name="DetectionComponent" parent="Enemy/Components" parent_id_path=PackedInt32Array(970653373, 1925029522) index="3" unique_id=1222269720]
+AttackRadius = 80.0
+
+[node name="PatrolPoints" type="Node2D" parent="." unique_id=179442575]
+
+[node name="Point1" type="Marker2D" parent="PatrolPoints" unique_id=21738318]
+position = Vector2(179, 547)
+
+[node name="Point2" type="Marker2D" parent="PatrolPoints" unique_id=853454164]
+position = Vector2(935, 558)
+
+[node name="Point3" type="Marker2D" parent="PatrolPoints" unique_id=358102642]
+position = Vector2(165, 99)
+
+[node name="Point4" type="Marker2D" parent="PatrolPoints" unique_id=5631287]
+position = Vector2(938, 94)
+
+[node name="Walls" type="Node2D" parent="." unique_id=995186570]
+
+[node name="Left" type="StaticBody2D" parent="Walls" unique_id=117881360]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left" unique_id=1479577803]
+position = Vector2(-17.5, 317.5)
+shape = SubResource("RectangleShape2D_hf7dp")
+
+[node name="Right" type="StaticBody2D" parent="Walls" unique_id=438556317]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Right" unique_id=1246992418]
+position = Vector2(1167, 314)
+shape = SubResource("RectangleShape2D_hf7dp")
+
+[node name="Top" type="StaticBody2D" parent="Walls" unique_id=602313934]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Top" unique_id=1292746236]
+position = Vector2(581.5, -18)
+shape = SubResource("RectangleShape2D_fqxyq")
+
+[node name="Bottom" type="StaticBody2D" parent="Walls" unique_id=180117860]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Bottom" unique_id=32313447]
+position = Vector2(583, 660)
+shape = SubResource("RectangleShape2D_fqxyq")
+
+[editable path="Enemy"]
