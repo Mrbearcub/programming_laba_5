@@ -164,7 +164,6 @@ classDiagram
     class GameOverUI {
         +ShowGameOver()
     }
-    class GameManager
 ```
 
 ## Проверка механик
